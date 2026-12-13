@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import cl.duoc.mensajeria.dto.RespuestaRequest;
 import cl.duoc.mensajeria.model.Mensajeria;
 import cl.duoc.mensajeria.service.MensajeriaService;
 import jakarta.validation.Valid;
@@ -47,10 +48,22 @@ public class MensajeriaController {
                 .body(guardado);
     }
 
-    @Operation(summary = "Listar mensajes", description = "Devuelve todos los mensajes recibidos (para el administrador).")
+    // GET /api/contactos              -> todos (administrador)
+    // GET /api/contactos?correo=x@y.cl -> solo los de ese cliente ("Mis mensajes")
+    @Operation(summary = "Listar mensajes", description = "Sin parámetros devuelve todos los mensajes (administrador). Con ?correo= devuelve solo los mensajes de ese cliente, con sus respuestas.")
     @GetMapping
-    public List<Mensajeria> listar() {
+    public List<Mensajeria> listar(@RequestParam(name = "correo", required = false) String correo) {
+        if (correo != null && !correo.isBlank()) {
+            return service.listarPorCorreo(correo);
+        }
         return service.listar();
+    }
+
+    // POST /api/contactos/{id}/responder  body: { "respuesta": "..." }
+    @Operation(summary = "Responder mensaje", description = "Guarda la respuesta del administrador y marca el mensaje como RESPONDIDO. El cliente la ve en Mis mensajes.")
+    @PostMapping("/{id}/responder")
+    public Mensajeria responder(@PathVariable("id") Long id, @Valid @RequestBody RespuestaRequest cuerpo) {
+        return service.responder(id, cuerpo.respuesta());
     }
 
     // PUT: cambia el estado. Ejemplo: /api/contactos/1/estado?estado=RESPONDIDO

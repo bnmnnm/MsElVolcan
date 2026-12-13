@@ -84,6 +84,11 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- Envío de correos (respuestas a los mensajes de contacto) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
 		<!-- Swagger / OpenAPI: documentación de los endpoints en /swagger-ui.html -->
 		<dependency>
 			<groupId>org.springdoc</groupId>
