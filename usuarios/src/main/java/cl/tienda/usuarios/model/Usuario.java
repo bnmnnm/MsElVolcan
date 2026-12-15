@@ -28,6 +28,10 @@ public class Usuario {
     @Column(nullable = false, length = 20)
     private String rol;
 
+    // false = cuenta desactivada por el administrador (no puede iniciar sesión).
+    @Column(nullable = false)
+    private boolean activo = true;
+
     @Column(name = "fecha_creacion", nullable = false, updatable = false)
     private LocalDateTime fechaCreacion;
 
